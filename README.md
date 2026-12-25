@@ -2,7 +2,7 @@
 
 # Accovell
 
-**English** · [Русский](README.ru.md)
+**English** · [Русский](README.ru.md) · [Support on Boosty](https://boosty.to/shalfey_predskazatel)
 
 **A local Windows dashboard for Codex profiles.** Free to download.  
 Product identity: **Accovell** · by **Shalfey Predskazatel**

@@ -2,7 +2,7 @@
 
 # Accovell
 
-[English](README.md) · **Русский**
+[English](README.md) · **Русский** · [Поддержать на Boosty](https://boosty.to/shalfey_predskazatel)
 
 **Локальная панель управления профилями Codex для Windows.** Программа бесплатна для скачивания.  
 Бренд продукта: **Accovell** · автор **Shalfey Predskazatel**
