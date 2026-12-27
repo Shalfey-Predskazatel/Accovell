@@ -3,6 +3,10 @@ export type Language = "ru" | "en";
 const storageKey = "codex-accounts.language";
 
 const en: Record<string, string> = {
+  "Запрос": "Request",
+  "Ожидание запроса Codex": "Waiting for a Codex request",
+  "Glass · отдельная среда Codex": "Glass · isolated Codex environment",
+  "Последний запрос прошёл через другой профиль. Для выбранного начните новый чат.": "The last request used another profile. Start a new chat to use the selected one.",
   " · лимиты не проверены": " · limits not checked",
   "+1 мин": "+1 min",
   "+1 сек": "+1 sec",

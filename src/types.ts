@@ -66,6 +66,7 @@ export type DashboardData = {
   refreshedAt: number | null;
   codexPreferences: CodexPreferences;
   prompts: Prompt[];
+  lastRoute?: [string, number] | null;
   codexConnected: boolean;
   codexRunning: boolean;
   proxyAddress: string;

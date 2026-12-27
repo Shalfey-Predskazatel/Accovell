@@ -149,6 +149,7 @@ async fn http_handler(State(core): State<Arc<AppCore>>, request: Request<Body>) 
             "Не удалось связаться с chatgpt.com. Проверьте интернет, VPN или прокси-соединение.",
         ),
     };
+    if path == "/responses" || path == "/responses/compact" { core.record_route(&account.id); }
     let status = upstream.status();
     let response_headers = upstream.headers().clone();
     update_usage_from_headers(&core, &account.id, &response_headers).await;
@@ -362,8 +363,10 @@ async fn relay(
             incoming = client.next() => {
                 let Some(Ok(message)) = incoming else { break; };
                 if matches!(message, ClientMessage::Ping(_) | ClientMessage::Pong(_)) { continue; }
+                let mut creating = false;
                 if let ClientMessage::Text(text) = &message {
                     if event_type(text.as_str()).as_deref() == Some("response.create") {
+                        creating = true;
                         let target = if let Some(response_id) = previous_response_id(text.as_str()) {
                             let Some(owner) = core.response_owner(&response_id) else {
                                 let detail = "Не удалось определить аккаунт, на котором начат этот чат. Запрос остановлен, чтобы не отправить продолжение с другого профиля. Переподключите Codex или начните новый чат.";
@@ -420,6 +423,7 @@ async fn relay(
                     }
                 }
                 if send_to_upstream(&mut upstream, message).await.is_err() { break; }
+                if creating { core.record_route(&account.id); }
             }
             incoming = upstream.next() => {
                 let Some(Ok(message)) = incoming else { break; };
@@ -554,7 +558,7 @@ async fn update_usage_from_headers(core: &AppCore, account_id: &str, headers: &H
             .get(format!("x-codex-{name}-used-percent"))
             .and_then(|value| value.to_str().ok())
             .and_then(|value| value.parse::<f64>().ok())
-            .map(|value| value.round().clamp(0.0, 100.0) as i32);
+            .map(|value| value.floor().clamp(0.0, 100.0) as i32);
         let duration = headers
             .get(format!("x-codex-{name}-window-minutes"))
             .and_then(|value| value.to_str().ok())

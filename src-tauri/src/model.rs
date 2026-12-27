@@ -303,6 +303,7 @@ pub struct DashboardData {
     pub codex_preferences: CodexPreferences,
     pub prompts: Vec<PromptView>,
     pub codex_connected: bool,
+    pub last_route: Option<(String, i64)>,
     pub codex_running: bool,
     pub proxy_address: String,
     pub proxy_error: Option<String>,

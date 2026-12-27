@@ -858,6 +858,7 @@ function accountStatusInfo(status: AccountStatus | undefined) {
 
 function displayAccountStatus(account: Account, nowSeconds: number) {
   const quotaRemaining = availableNow(account, nowSeconds);
+  if (quotaRemaining === 0 && account.status.kind === "healthy") return accountStatusInfo({ kind: "usageLimit", detail: null });
   const resetCompleted = account.status.kind === "usageLimit" && quotaRemaining !== null && quotaRemaining > 0;
   return accountStatusInfo(resetCompleted ? { kind: "healthy", detail: null } : account.status);
 }
@@ -2033,6 +2034,7 @@ function DashboardApp() {
   }, [data, limitAlert, usageClock]);
 
   const active = data ? data.accounts.find((account) => account.id === data.currentAccountId) ?? null : null;
+  const routed = data?.accounts.find(a => a.id === data.lastRoute?.[0]);
   const activeRemaining = active ? availableNow(active, usageClock) : null;
   const readyCount = (data?.accounts ?? []).filter((account) => {
     if (accountStatusInfo(account.status).permanent) return false;
@@ -2282,7 +2284,6 @@ function DashboardApp() {
       const result = await action(`switch-${account.id}`, () => invoke<DashboardData>("switch_account", { accountId: account.id }), "Профиль выбран для новых чатов", "Текущий диалог останется на исходном профиле; остановленный запрос не будет перезапущен.");
       if (result) {
         setLimitAlert(null);
-        setToast(null);
       }
       return !!result;
     } finally {
@@ -2890,7 +2891,7 @@ function DashboardApp() {
                 </div>
               </div>
             </> : <div className="active-empty"><div className="active-empty-icon"><KeyRound size={23} /></div><h2>{t("Выберите аккаунт")}</h2><p>{t("Добавьте профиль ChatGPT через официальный вход, чтобы следить за лимитами и переключаться между ними.")}</p><button className={`button-primary ${manualAuthLink && !addingAccount ? "account-auth-cancel" : ""}`} onClick={toggleAddAccount} disabled={busy !== "" && !addingAccount && !manualAuthLink}>{addingAccount || manualAuthLink ? <XCircle size={16} /> : <Plus size={16} />}{addingAccount || manualAuthLink ? t("Отменить вход") : t("Добавить аккаунт")}</button></div>}
-            {data?.codexConnected ? <div className="connection-note"><span className="connection-light" /><div><b>{data.codexRunning ? t("Codex работает") : t("Прокси готов")}</b><small>{t("Новые чаты — с выбранного профиля; текущие закреплены за своим аккаунтом")}</small></div><span className="connection-mark"><Check size={17} /></span></div> : <div className="connect-callout"><div className="callout-icon"><TerminalSquare size={17} /></div><div><b>{t("Подключите Codex")}</b><small>{t("После подтверждённого исчерпания активного профиля приложение выберет доступный аккаунт с ближайшим сбросом. Остановленный запрос не повторяется.")}</small></div><button aria-label={t("Подключить Codex")} title={t("Подключить Codex")} onClick={() => void connectCodex()}><ArrowRight size={17} /></button></div>}
+            {data?.codexConnected ? <div className="connection-note"><span className="connection-light" /><div><b>{routed && data.lastRoute ? <span style={{overflowWrap:"anywhere"}}>{t("Запрос")} {new Date(data.lastRoute[1]*1000).toLocaleTimeString()} · {routed.email}</span> : t("Ожидание запроса Codex")}</b><small>{routed && routed.id !== active?.id ? t("Последний запрос прошёл через другой профиль. Для выбранного начните новый чат.") : t("Новые чаты — с выбранного профиля; текущие закреплены за своим аккаунтом")}</small></div><span className="connection-mark"><Check size={17} /></span></div> : <div className="connect-callout"><div className="callout-icon"><TerminalSquare size={17} /></div><div><b>{t("Подключите Codex")}</b><small>{t("После подтверждённого исчерпания активного профиля приложение выберет доступный аккаунт с ближайшим сбросом. Остановленный запрос не повторяется.")}</small></div><button aria-label={t("Подключить Codex")} title={t("Подключить Codex")} onClick={() => void connectCodex()}><ArrowRight size={17} /></button></div>}
             {data?.proxyError && <div className="proxy-error"><CircleHelp size={15} /><span>{data.proxyError}</span></div>}
           </motion.section>
 
@@ -3559,8 +3560,8 @@ function AccountCard({ account, index, nowSeconds, busy, animateLayout = true, a
       <div className="account-actions">
         <button className="account-refresh" data-feedback="account-refresh" type="button" aria-label={`${t("Обновить лимиты")} ${account.email}`} title={t("Обновить лимиты этого аккаунта")} onClick={onRefresh} disabled={!!busy}><RefreshCw size={13} className={busy === `refresh-${account.id}` ? "spin" : ""} /></button>
         <button className="remove-account" data-feedback="account-remove" aria-label={`${t("Удалить")} ${account.email}`} title={t("Удалить аккаунт")} onClick={onRemove}><Trash2 size={14} /></button>
-         <button data-feedback="account-switch" className={`switch-button ${account.isActive ? "is-current" : ""}`} aria-label={`${t("Переключить аккаунт")} ${account.email}`} onClick={onSwitch} disabled={account.isActive || !!busy || !!switchBlockReason} title={switchBlockReason ? t(switchBlockReason) : t("Переключить аккаунт")}>
-          {busy === `switch-${account.id}` ? <LoaderCircle className="spin" size={14} /> : account.isActive ? <><Check size={14} /> {' '}{t("Выбран")}</> : <><ArrowRight size={14} />{t("Переключить")}</>}
+         <button data-feedback="account-switch" className={`switch-button ${account.isActive ? "is-current" : ""}`} aria-label={`${t("Переключить аккаунт")} ${account.email}`} onClick={onSwitch} disabled={account.isActive || !!busy} title={switchBlockReason ? t(switchBlockReason) : t("Переключить аккаунт")}>
+          {busy === `switch-${account.id}` ? <LoaderCircle className="spin" size={14} /> : account.isActive ? <><Check size={14} /> {' '}{t("Выбран")}</> : switchBlockReason ? t(availableNow(account, nowSeconds) === 0 ? "Лимит исчерпан" : "Недоступен") : <><ArrowRight size={14} />{t("Переключить")}</>}
         </button>
       </div>
     </div>

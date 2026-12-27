@@ -20,10 +20,19 @@ Accovell brings Codex profile selection, usage information, shared settings, and
 - Use the system tray, refresh schedule, startup option, sounds, and app themes.
 - Create user-selected backups. An export without a password contains OAuth credentials in plain text; protect it and never upload it to this repository.
 
+### What's new
+
+- Improved detection of the Codex CLI installed through Microsoft Store.
+- Automatic selection accounts for an exhausted usage window even when the profile is still signed in.
+- The dashboard shows the profile and time of the last routed request in this session.
+- **Glass** is a separate experimental portable edition. It uses its own profile storage, local port and Codex home. Sign in separately and extract it to a different folder.
+
 ## Downloads
 
-- [Windows x64 installer](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/Accovell-0.1.0-Setup-x64.exe)
-- [Windows x64 portable build](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/Accovell-0.1.0-Portable.zip)
+- [Windows x64 installer](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-r85-Setup-x64.exe)
+- [Windows x64 portable build](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Portable-x64.zip)
+- [Glass · Windows x64 ZIP](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Glass-Portable-x64.zip)
+- [SHA-256](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/SHA256SUMS.txt)
 
 The installer uses Microsoft's WebView2 bootstrapper if the runtime is missing and needs an internet connection for that step. The portable folder contains the app and WebView2 loader; Windows WebView2 Runtime must already be installed. See the release notes for the exact build contents.
 
@@ -36,6 +45,8 @@ The installer uses Microsoft's WebView2 bootstrapper if the runtime is missing a
 Accovell stores its profiles on the local PC and uses Windows DPAPI for credential protection. Do not publish profile exports, app data, or personal Codex configuration.
 
 ## Source and build
+
+[Codex Accounts](src-tauri/) · [Glass](CodexAccountsGlass/) · [Windows x64](BUILDING.md)
 
 The repository includes the application source and installer source. See [BUILDING.md](BUILDING.md). Offline dependency caches from the private handoff bundle are not included.
 

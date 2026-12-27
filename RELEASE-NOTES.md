@@ -1,23 +1,33 @@
-# Accovell 0.1.0 — Windows x64
+# Accovell 0.1.1 · Codex Accounts + Glass
 
-This release packages the Codex Accounts r85 application under the Accovell product brand.
+### What's new
 
-- Installer: `Accovell-0.1.0-Setup-x64.exe`.
-- Portable archive: `Accovell-0.1.0-Portable.zip`, containing `Accovell-Portable/`, the application executable, and `WebView2Loader.dll`.
-- The installer was rebuilt from the portable r85 executable and loader in the supplied handoff. Both downloads use the same application binary.
-- If the WebView2 Runtime is missing, the installer uses Microsoft's WebView2 bootstrapper. The portable build requires the runtime to be installed already.
-- No account profiles, OAuth tokens, vault, or personal Codex configuration are included.
+- Improved detection of the Codex CLI installed through Microsoft Store.
+- Automatic selection accounts for an exhausted usage window even when the profile is still signed in.
+- The dashboard shows the profile and time of the last routed request in this session.
+- **Glass** is a separate experimental portable edition. It uses its own profile storage, local port and Codex home. Sign in separately and extract it to a different folder.
 
-Functional testing was not performed for this publication.
+### Downloads
 
-## Русский
+- **CodexAccounts-r85-Setup-x64.exe** installs the standard edition.
+- **CodexAccounts-Portable-x64.zip** contains the standard edition.
+- **CodexAccounts-Glass-Portable-x64.zip** contains Glass. Extract both files in either archive before launching. Both editions require WebView2 Runtime.
+- **SHA256SUMS.txt** contains the checksums of the three downloads.
 
-Этот выпуск содержит приложение Codex Accounts r85 под брендом Accovell.
+The GitHub release number is 0.1.1. The supplied binaries retain their internal version 0.1.0 and the standard installer retains the r85 name.
 
-- Установщик: `Accovell-0.1.0-Setup-x64.exe`.
-- Portable-архив: `Accovell-0.1.0-Portable.zip`. Внутри находится папка `Accovell-Portable/` с исполняемым файлом программы и `WebView2Loader.dll`.
-- Установщик собран из portable-исполняемого файла r85 и загрузчика из переданного комплекта. В обеих загрузках используется один и тот же бинарный файл приложения.
-- Если в системе нет WebView2 Runtime, установщик запускает bootstrapper Microsoft для его установки. Для portable-версии WebView2 Runtime должен быть установлен заранее.
-- В архивы не входят профили аккаунтов, OAuth-токены, хранилище или личная конфигурация Codex.
+### Что изменилось
 
-Функциональная проверка перед публикацией не проводилась.
+- Улучшен поиск Codex CLI из Microsoft Store.
+- Автоматический выбор учитывает исчерпание лимита, даже когда профиль остаётся авторизованным.
+- На панели видны профиль и время последнего запроса через локальный маршрут за текущий запуск.
+- **Glass** — отдельная экспериментальная версия со своим хранилищем профилей, портом и каталогом Codex. Распакуйте её в отдельную папку и войдите в аккаунт заново.
+
+### Файлы
+
+- **CodexAccounts-r85-Setup-x64.exe** — установщик основной версии.
+- **CodexAccounts-Portable-x64.zip** — основная версия без установки.
+- **CodexAccounts-Glass-Portable-x64.zip** — версия Glass. Из каждого архива нужно распаковать оба файла вместе. Для запуска требуется WebView2 Runtime.
+- **SHA256SUMS.txt** — контрольные суммы трёх файлов.
+
+Номер выпуска на GitHub — 0.1.1. У переданных сборок сохранена внутренняя версия 0.1.0, у основного установщика — обозначение r85.

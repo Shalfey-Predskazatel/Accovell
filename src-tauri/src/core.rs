@@ -39,6 +39,7 @@ pub struct AppCore {
     dashboard_revision_tx: watch::Sender<u64>,
     change_notifier: Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
     shutdown_tx: watch::Sender<bool>,
+    pub last_route: Mutex<Option<(String, i64)>>,
     response_owners: Mutex<storage::ResponseOwnerIndex>,
     response_owner_save_lock: Mutex<()>,
     pub proxy_error: Mutex<Option<String>>,
@@ -111,6 +112,7 @@ impl AppCore {
             dashboard_revision_tx,
             change_notifier: Mutex::new(None),
             shutdown_tx,
+            last_route: Mutex::new(None),
             response_owners: Mutex::new(response_owners),
             response_owner_save_lock: Mutex::new(()),
             proxy_error: Mutex::new(None),
@@ -360,23 +362,36 @@ impl AppCore {
         Ok(selected)
     }
 
-    pub async fn select_active(&self) -> Result<AccountProfile, String> {
-        let (active_id, accounts, automatic_profile_switching) = {
-            let vault = self.vault.read().await;
-            (
-                vault.active_account_id.clone(),
-                vault.accounts.clone(),
-                vault.settings.automatic_profile_switching,
-            )
-        };
-        let selected = select_request_account_with_mode(
-            &accounts,
-            active_id.as_deref(),
-            automatic_profile_switching,
-        )?;
-        if active_id.as_deref() != Some(selected.id.as_str()) {
-            return self.set_active(&selected.id).await;
+    pub fn record_route(&self, id: &str) {
+        if let Ok(mut route) = self.last_route.lock() {
+            *route = Some((id.to_owned(), now_timestamp()));
         }
+        self.emit_changed();
+    }
+
+    pub async fn select_active(&self) -> Result<AccountProfile, String> {
+        // Serialize selection with manual changes and late upstream errors.
+        let (_guard, mut vault) = self.lock_vault_for_transaction().await;
+        let selected = select_request_account_with_mode(
+            &vault.accounts,
+            vault.active_account_id.as_deref(),
+            vault.settings.automatic_profile_switching,
+        )?;
+        if vault.active_account_id.as_deref() == Some(&selected.id) {
+            return Ok(selected);
+        }
+        let previous = vault.clone();
+        vault.active_account_id = Some(selected.id.clone());
+        if let Some(target) = vault.accounts.iter_mut().find(|a| a.id == selected.id) {
+            target.last_used_at = Some(now_timestamp());
+        }
+        if let Err(error) = storage::save(&self.root, &vault) {
+            *vault = previous;
+            return Err(error);
+        }
+        drop(vault);
+        drop(_guard);
+        self.emit_changed();
         Ok(selected)
     }
 
@@ -732,16 +747,11 @@ fn select_request_account_with_mode(
             ));
         }
 
-        // A confirmed exhausted profile can remain active when no backup was
-        // known to be usable at the time of the 429. Do not keep sending new
-        // requests into that profile; switch only to another profile whose
-        // cached remaining quota is known and positive.
-        if active.status.kind == AccountStatusKind::UsageLimit
-            && !active
-                .usage
-                .as_ref()
-                .and_then(|usage| usage.lowest_remaining_at(now_timestamp()))
-                .is_some_and(|remaining| remaining > 0)
+        // CLI quota snapshots may report a full window with healthy auth.
+        let usage = active.usage.as_ref();
+        let remaining = usage.and_then(|u| u.lowest_remaining_at(now_timestamp()));
+        if (remaining == Some(0) && usage.is_some_and(|u| u.error.is_none()))
+            || (active.status.kind == AccountStatusKind::UsageLimit && remaining.unwrap_or(0) == 0)
         {
             if !automatic_profile_switching {
                 return Err(
@@ -825,9 +835,7 @@ fn known_available_candidate(
     sorted_candidates_at(accounts.to_vec(), exclude, 0, now)
         .into_iter()
         .find(|account| {
-            account
-                .usage
-                .as_ref()
+            account.usage.as_ref().filter(|u| u.error.is_none())
                 .and_then(|usage| usage.lowest_remaining_at(now))
                 .is_some_and(|remaining| remaining > 0)
         })
@@ -932,6 +940,39 @@ mod tests {
         let selected = select_request_account(&accounts, Some("active")).unwrap();
 
         assert_eq!(selected.id, "active");
+    }
+
+    #[tokio::test]
+    async fn manual_then_auto_selection_persists_without_moving_old_responses() {
+        let root = std::env::temp_dir().join(uuid::Uuid::new_v4().to_string());
+        std::fs::create_dir_all(&root).unwrap();
+        let core = AppCore::new(root.clone(), root.clone(), root.join("dummy"), 15789).unwrap();
+        let reset = Some(now_timestamp() + 300);
+        {
+            let mut vault = core.vault.write().await;
+            vault.accounts = vec![account("a", Some(50), reset), account("b", Some(70), reset)];
+            vault.settings.automatic_profile_switching = true;
+        }
+        core.set_active("a").await.unwrap();
+        core.remember_response_owner("resp_test", "a");
+        core.set_active("b").await.unwrap();
+        assert_eq!(core.select_active().await.unwrap().id, "b");
+        assert_eq!(core.response_owner("resp_test").as_deref(), Some("a"));
+        core.mark_usage_limit("b", reset).await.unwrap();
+        assert_eq!(core.select_active().await.unwrap().id, "a");
+        assert_eq!(storage::load(&root).unwrap().active_account_id.as_deref(), Some("a"));
+        assert!(core.set_active("b").await.is_err());
+        drop(core);
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn healthy_auth_with_full_window_switches_only_in_auto_mode() {
+        let reset = Some(now_timestamp() + 300);
+        let accounts = vec![account("a", Some(0), reset), account("b", Some(70), reset)];
+        assert_eq!(select_request_account_with_mode(&accounts, Some("a"), true).unwrap().id, "b");
+        assert!(select_request_account_with_mode(&accounts, Some("a"), false).is_err());
+        assert!(validate_manual_switch_target(&accounts[1], now_timestamp()).is_ok());
     }
 
     #[test]

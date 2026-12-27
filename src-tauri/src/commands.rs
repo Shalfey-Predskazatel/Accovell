@@ -37,6 +37,7 @@ pub async fn dashboard(core: &Arc<AppCore>) -> Result<DashboardData, String> {
             codex_preferences: CodexPreferences::default(),
             prompts: Vec::new(),
             codex_connected: false,
+            last_route: None,
             codex_running: false,
             proxy_address: String::new(),
             proxy_error: None,
@@ -95,6 +96,7 @@ pub async fn dashboard(core: &Arc<AppCore>) -> Result<DashboardData, String> {
             && proxy_route_active
             && core.proxy_is_running()
             && proxy_error.is_none(),
+        last_route: core.last_route.lock().ok().and_then(|r| r.clone()),
         codex_running: codex::desktop_is_running(),
         proxy_address: core.local_proxy_url(),
         proxy_error,

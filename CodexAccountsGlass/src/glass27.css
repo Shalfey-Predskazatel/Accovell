@@ -1,0 +1,412 @@
+/* RTX floating controls and Studio optical surface. Native drag regions stay intact. */
+#root .app-shell .titlebar, #root .installer-titlebar {
+  border-radius: 999px !important;
+  margin: 10px clamp(10px,1.55vw,24px) 0 !important;
+  padding-inline: clamp(16px,2vw,32px) !important;
+  width: auto !important;
+  height: 62px !important;
+  flex: 0 0 62px !important;
+}
+#root .titlebar :is(.toolbar-button,.window-control),#root .installer-titlebar button {border-radius:50% !important}
+#root .titlebar .brand {min-width:0}
+#root .titlebar .brand-copy {white-space:nowrap}
+#root .studio-shell .studio10-layer {pointer-events:none!important;position:absolute!important;z-index:-1!important}
+#root .studio-shell .studio10-backdrop {pointer-events:none!important}
+@media (max-width:980px) {
+  #root .titlebar .brand-copy small {display:none!important}
+  #root .titlebar .toolbar {gap:5px!important}
+}
+@media (forced-colors:none) and (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) {
+ #root :is(.app-shell,.installer-shell,.tray-menu-shell).effects-on {
+  --rim:rgba(245,224,255,.35);
+  --gleam:#fff4ffff;
+  --bounce:#9beeee80;
+  --film:rgba(52,30,74,.56);
+  --well:rgba(41,25,55,.8);
+  --edge:inset 0 1.4px 1.1px #fff9,inset 1px 0 1.5px #fff4,inset -1px -1.3px 1.8px var(--bounce),inset 0 6px 11px -7px #fff7,inset 0 -8px 12px -10px #160b2acc;
+  --reflection:radial-gradient(ellipse at 18% -16%,#fff5,transparent 58%),linear-gradient(158deg,#fff2,transparent 37%,transparent 69%,#b4eaff22);
+  --cast:0 6px 16px -7px #16072e77;
+ }
+ #root .effects-on.theme-light {
+  --rim:#ffffffb0;--bounce:#64649e55;--film:#fffcff85;--well:#faf6ffee;--gleam:#fff;
+  --cast:0 7px 17px -9px #54407766;
+ }
+ #root .studio-shell.effects-on :is(.titlebar,.overview-card,.active-card,.events-card) {
+  background:transparent!important; border:1px solid var(--rim)!important;
+  box-shadow:0 10px 24px -11px #1c0c3466!important;backdrop-filter:none!important;
+ }
+ #root .studio-shell.effects-on :is(.titlebar,.overview-card,.active-card,.events-card)::before {opacity:0!important}
+ #root .studio-shell.effects-on .studio10-layer::after {box-shadow:var(--edge),inset 0 1px var(--gleam)}
+ #root .studio-shell.effects-on .studio10-layer[data-kind=panel]::before {background:linear-gradient(110deg,var(--glass10-start),var(--glass10-mid) 60%,var(--glass10-end)),linear-gradient(160deg,#fff2,transparent 25%,#d1c4f81a),var(--film)}
+ #root .effects-on :is(.account-card,.empty-accounts,.account-search-empty,.installer-card,.settings-section,.lock-card,.tray-menu-card) {
+  background:linear-gradient(124deg,#ffffff13,transparent 55%,#c2efff0d),var(--film)!important;
+  border:1px solid var(--rim)!important;box-shadow:var(--edge),var(--cast)!important;
+  backdrop-filter:blur(16px) saturate(135%)!important;
+ }
+ #root .effects-on .account-card.account-active {border-color:#d1a2ff!important;box-shadow:var(--edge),0 0 0 1px #b279ffb0,var(--cast)!important}
+ #root .effects-on :is(.modal-sheet,.account-sort-menu,.toast,.limit-alert,.installer-dialog,.context-menu) {
+  background:linear-gradient(132deg,#fff1,transparent 45%),var(--well)!important;
+  backdrop-filter:blur(24px) saturate(140%)!important;border:1px solid var(--rim)!important;box-shadow:var(--edge),0 16px 48px #170e3444!important;
+ }
+ #root .effects-on :is(button,.account-search-field,select,textarea,input:not([type=range],[type=checkbox],[type=radio]),.status-pill,.active-empty-icon,.empty-art-circle) {
+  background-image:var(--reflection)!important;
+  box-shadow:var(--edge),var(--cast)!important;border-color:var(--rim)!important;
+  backdrop-filter:blur(8px) saturate(135%)!important;
+ }
+ #root .effects-on button:not(.toolbar-button,.window-control,.modal-close,[role=switch]) {border-radius: 18px!important}
+ #root .effects-on :is(.add-account,.button-primary,button[aria-pressed=true],.tray-menu-primary) {
+  background:var(--reflection),linear-gradient(120deg,#9963e3,#6e36b5 70%,#7049cd)!important;color:white!important;
+ }
+ #root .effects-on button:hover:enabled {border-color:var(--gleam)!important;box-shadow:var(--edge),inset 0 0 16px #fff2,0 5px 16px #663db540!important}
+ #root .effects-on button:active:enabled {box-shadow:inset 0 2px 6px #170e3444,inset 0 -1px 1px #fff9!important}
+ #root .effects-on .account-search-field input {box-shadow:none!important;background:transparent!important;backdrop-filter:none!important}
+}
+#root .studio-shell > svg.studio10-backdrop {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:-2!important}
+@media (forced-colors:none) and (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) {
+ #root .studio-shell.theme-dark.effects-on > .studio10-backdrop {filter:brightness(.67) saturate(115%)}
+ #root .studio-shell.theme-light.effects-on > .studio10-backdrop {filter:brightness(1.05)}
+ #root .studio-shell.theme-light.effects-on .studio10-layer[data-kind=panel]::before {background:linear-gradient(112deg,#fff9,#fff4 73%,#fdf8ff77)}
+ #root .studio-shell.theme-dark.effects-on .account-search-field input::placeholder {color:#ecdff9!important;opacity:1!important}
+ #root .studio-shell.effects-on .account-layout-switch button.selected svg {color:white!important;stroke:white!important}
+ #root .studio-shell.effects-on .account-sort-picker {border-radius:18px!important;box-shadow:var(--edge),var(--cast)!important}
+ #root .studio-shell.effects-on .account-sort-picker .account-sort-trigger {box-shadow:none!important;background:transparent!important;backdrop-filter:none!important}
+ #root .studio-shell.effects-on .titlebar .toolbar-button {aspect-ratio:1;flex-shrink:0!important}
+}
+/* The rim, lens and close button remain stationary. Only the inner pane scrolls. */
+#root .edge-map {position:absolute!important; width:0!important;height:0!important; pointer-events:none;inset:0}
+#root .app-shell .modal-backdrop .modal-sheet {
+  display:flex!important;flex-direction:column;overflow:hidden!important;
+  padding:0!important;isolation:isolate;min-height:0;
+  max-height:min(810px,calc(100dvh - 44px))!important;
+}
+#root .modal-sheet > .sheet-scroll {
+  min-height:0;min-width:0;overflow:auto;overflow-x:hidden;
+  margin:12px 7px 12px 0;overscroll-behavior:contain;
+  scroll-padding:24px 12px;scrollbar-width:auto;scrollbar-color:auto;
+}
+#root .modal-sheet .sheet-scroll > .panel-content {
+  padding:16px 27px 15px!important;max-width:100%;min-width:0;
+}
+#root .sheet-scroll .panel-content h2 {padding-right:36px}
+#root .modal-sheet > button.modal-close {
+  position:absolute!important;top:15px!important;right:24px!important;
+  margin:0!important;border-radius:50%!important;z-index:12!important;
+  background-color:var(--well,var(--panel))!important;
+}
+#root :is(.sheet-scroll,.prompt-list,.events-list,.account-list-scroll,.right-column,.limit-alert-candidates,.choice-picker-menu,.account-sort-menu,textarea) {
+  --rail: #150f251e;--grip: #e3c9f69e;scrollbar-width:auto!important;scrollbar-color:auto!important;
+}
+#root .theme-light :is(.sheet-scroll,.prompt-list,.events-list,.account-list-scroll,.right-column,.limit-alert-candidates,.choice-picker-menu,.account-sort-menu,textarea){
+  --rail:#63398f12;--grip:#65368293;
+}
+#root :is(.sheet-scroll,.prompt-list,.events-list,.account-list-scroll,.right-column,.limit-alert-candidates,.choice-picker-menu,.account-sort-menu,textarea)::-webkit-scrollbar {width:9px!important;height:9px!important;background:transparent!important}
+#root :is(.sheet-scroll,.prompt-list,.events-list,.account-list-scroll,.right-column,.limit-alert-candidates,.choice-picker-menu,.account-sort-menu,textarea)::-webkit-scrollbar-track {
+  margin-block:7px!important;background:var(--rail)!important;border-radius:20px!important;
+}
+#root .sheet-scroll::-webkit-scrollbar-track:vertical {margin:39px 0 7px!important}
+#root :is(.sheet-scroll,.prompt-list,.events-list,.account-list-scroll,.right-column,.limit-alert-candidates,.choice-picker-menu,.account-sort-menu,textarea)::-webkit-scrollbar-thumb {
+  border:2px solid transparent!important; background:var(--grip) padding-box!important;
+  border-radius:20px!important;min-height:30px!important;box-shadow:inset 0 1px 1px #fff6!important;
+}
+#root .sheet-scroll::-webkit-scrollbar-thumb:hover {background:#ae72ed padding-box!important}
+#root .sheet-scroll::-webkit-scrollbar-button {display:none!important}
+#root .tray-menu-shell .tray-menu-card {animation:none!important;opacity:1;isolation:isolate}
+#root .tray-menu-card > .studio10-backdrop {position:absolute!important;inset:0;border-radius:inherit;opacity:.34}
+#root .tray-menu-card > .studio10-layer {background:transparent!important;opacity:.69}
+#root .tray-menu-card .studio10-lens {opacity:.72}
+#root .tray-menu-shell .tray-menu-card .tray-menu-head {position:relative;z-index:1}
+@media (forced-colors:none) and (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) {
+ #root :is(.app-shell,.tray-menu-shell,.installer-shell,.limit-alert-portal).effects-on {
+   --ice:rgba(39,23,56,.49);--frost:rgba(52,34,72,.36);--tint:rgba(210,172,251,.105);
+   --glow:rgba(255,244,255,.55);--outline:rgba(239,227,255,.24);
+   --lens-shadow:inset 0 1px 1px var(--glow),inset 1px 0 1px #fff3,inset -1px -1px 1px #a4efff58,0 12px 35px #0e032736;
+ }
+ #root .effects-on.theme-light {
+   --ice:rgba(250,246,255,.56);--frost:rgba(253,251,255,.44);--tint:rgba(255,255,255,.32);
+   --glow:#fff;--outline:#ffffffa8;
+ }
+ #root .effects-on .modal-backdrop {background:rgba(24,12,39,.2)!important;backdrop-filter:none!important}
+ #root .effects-on.theme-light .modal-backdrop {background:#39224d16!important}
+ #root .effects-on :is(.modal-backdrop,.auth-progress-backdrop) :is(.modal-sheet,.auth-progress-card,.limit-alert-sheet) {
+  background:linear-gradient(128deg,#fff2,transparent 30%,transparent 73%,#b5e3ff18),var(--ice)!important;
+  border:1px solid var(--outline)!important;
+  box-shadow:var(--lens-shadow),0 25px 80px #120c2844!important;
+  backdrop-filter:blur(11px) saturate(146%) var(--optical-edge,blur(0px))!important;
+ }
+ #root .effects-on .modal-sheet::before,#root .effects-on .modal-sheet::after {opacity:.12!important;pointer-events:none}
+ #root .effects-on .sheet-scroll :is(.panel-content,.settings-stack,.codex-fields,.setting-row,.panel-footer) {background:transparent!important}
+ #root .effects-on .sheet-scroll :is(.security-settings,.settings-row-group,.settings-tip,.prompt-library,.backup-preview,.backup-warning,.interval-control,.prompt-editor-row,.model-picker,.choice-picker) {
+  background:linear-gradient(116deg,var(--tint),transparent),var(--frost)!important;
+  border-color:var(--outline)!important;box-shadow:inset 0 1px 1px #fff2,0 5px 17px #1506250d!important;
+ }
+ #root .effects-on .sheet-scroll :is(input:not([type=checkbox],[type=range],[type=radio]),textarea,select,.choice-picker-trigger) {
+  background:linear-gradient(135deg,#fff1,transparent 56%),var(--frost)!important;
+  border-color:var(--outline)!important;box-shadow:inset 0 1px 4px #1e0e3024,inset 0 -1px 1px #fff3!important;
+ }
+ #root .effects-on .sheet-scroll :is(button,input,textarea,select):focus-visible {outline:2px solid #bc86ff!important;outline-offset:2px}
+ #root .effects-on :is(.choice-picker-menu,.model-picker-menu,.account-sort-menu,.toast,.lock-card,.installer-card,.limit-alert-sheet) {
+   background:linear-gradient(118deg,var(--tint),transparent),var(--well,var(--ice))!important;
+   border-color:var(--outline)!important;box-shadow:var(--lens-shadow)!important;
+   backdrop-filter:blur(19px) saturate(148%)!important;
+ }
+ #root .studio-shell.effects-on .titlebar {backdrop-filter:blur(4px) saturate(130%) var(--optical-edge,blur(0px))!important}
+ #root .studio-shell.effects-on .titlebar .studio10-layer {opacity:.74}
+ #root .tray-menu-shell.effects-on .tray-menu-card {
+   background:linear-gradient(142deg,#fff1,transparent 72%),var(--ice)!important;
+   backdrop-filter:blur(9px) saturate(145%) var(--optical-edge,blur(0px))!important;
+   box-shadow:var(--lens-shadow)!important;border-color:var(--outline)!important
+ }
+ #root .tray-menu-shell.effects-on .tray-menu-action:not(.tray-menu-primary) {
+  background:linear-gradient(151deg,var(--tint),transparent 52%,#c2faff18),var(--frost)!important;
+ }
+ #root .tray-menu-shell.effects-on .tray-menu-card::after {background:var(--ice)!important;border-color:var(--outline)!important}
+ #root .effects-on :is(button,.sheet-scroll .setting-icon,.status-pill) {box-shadow:inset 0 1px 1px var(--glow),inset 0 -1px 1px #b8efff55,0 4px 11px #15082a1c!important}
+}
+#root .app-shell .modal-backdrop .modal-sheet > button.modal-close {
+  position:absolute!important;float:none!important;top:15px!important;right:23px!important;
+  width:30px!important;height:30px!important;margin:0!important;
+}
+#root .app-shell .modal-sheet .sheet-scroll .panel-content {padding-inline-end:37px!important}
+#root .app-shell .modal-sheet :is(.choice-picker,.model-picker) {border-radius:16px!important;background:transparent!important;box-shadow:none!important}
+#root .app-shell .modal-sheet .mini-primary:not(.danger-text) {background-color:#713bb0!important;color:#fff!important}
+#root .app-shell .modal-sheet .interval-wheel-values input {background:transparent!important;box-shadow:none!important}
+#root .app-shell .modal-sheet .wheel-neighbor {box-shadow:none!important}
+#root .tray-menu-shell.tray-menu-anchor-bottom {padding:0 0 10px!important}
+#root .tray-menu-shell.tray-menu-anchor-top {padding:10px 0 0!important}
+#root .tray-menu-shell.tray-menu-anchor-left {padding:0 0 0 10px!important}
+#root .tray-menu-shell.tray-menu-anchor-right {padding:0 10px 0 0!important}
+#root .tray-menu-shell .tray-menu-card {width:100%!important;height:100%!important;border-radius:18px!important;overflow:visible!important}
+#root .tray-menu-shell.theme-light .tray-menu-action:not(.tray-menu-primary) :is(b,small,svg) {color:#352348!important}
+#root .tray-menu-shell.theme-light .tray-menu-action:not(.tray-menu-primary) .tray-menu-icon {background:#9163c52b!important}
+#root .tray-menu-shell .tray-menu-action.tray-menu-primary :is(b,small,svg) {color:white!important}
+#root .tray-menu-shell .tray-menu-action:focus-visible {outline:2px solid #ba8bff!important;outline-offset:1px}
+#root .tray-menu-shell .tray-menu-card .studio10-layer {position:absolute!important;inset:0!important;z-index:-1!important}
+#root .tray-menu-shell .tray-menu-card .studio10-backdrop {position:absolute!important;width:100%!important;height:100%!important;z-index:-2!important}
+#root .tray-menu-shell .tray-menu-action:not(:disabled):hover {filter:brightness(1.09)}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active) {
+ #root .effects-on :is(.modal-sheet,.tray-menu-card,.auth-progress-card,.limit-alert-sheet) {background:Canvas!important;color:CanvasText!important;backdrop-filter:none!important}
+}
+#root .tray-menu-shell .tray-menu-card:has(.tray-menu-message) .tray-menu-action {min-height:39px!important;height:39px!important;margin-top:4px!important;padding-block:2px!important}
+#root .tray-menu-shell .tray-menu-message {margin:3px 0 1px!important;padding:2px 6px!important;line-height:15px!important;border-radius:8px}
+#root .app-shell .effects-on .settings-row-group {border-radius:16px}
+#root .app-shell .modal-sheet .toggle[aria-checked=true] {background:linear-gradient(145deg,#b77cf6,#743fc1)!important;border-color:#c49dfb!important}
+#root .app-shell .modal-sheet .toggle[aria-checked=false] {background:linear-gradient(145deg,#917c9c66,#715e8d55)!important}
+#root .app-shell .modal-sheet .toggle:disabled {opacity:.55!important}
+#root .app-shell .modal-sheet .sheet-scroll {mask-image:linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+#root .app-shell .modal-sheet .sheet-scroll .panel-footer {padding-bottom:4px}
+#root .app-shell .modal-sheet .sheet-scroll .panel-content {padding-bottom:19px!important}
+@media (forced-colors:none) and (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) {
+ #root .effects-on :is(button,.account-search-field,select,textarea,.status-pill),body .limit-alert-portal.effects-on button {
+  backdrop-filter:blur(6px) saturate(130%) url("#glass-action")!important;
+ }
+ #root .effects-on :is(.toolbar-button,.window-control,.modal-close,.account-auth-tool,.small-icon-button,.tray-menu-close) {
+  backdrop-filter:blur(5px) saturate(134%) url("#glass-key")!important;
+ }
+ #root .effects-on :is(.account-card,.empty-accounts,.account-search-empty,.settings-row-group,.security-settings,.prompt-library,.backup-preview,.interval-control,.integration-box) {
+  backdrop-filter:blur(12px) saturate(134%) url("#glass-action")!important;
+ }
+ #root .effects-on :is(.lock-card,.installer-titlebar) {
+  background:linear-gradient(130deg,var(--tint),transparent 63%),var(--ice)!important;
+  backdrop-filter:blur(12px) saturate(145%) var(--optical-edge,blur(0px))!important;
+ }
+ #root .effects-on :is(.choice-picker-menu,.account-sort-menu,.toast,.installer-card,.installer-dialog) {
+  backdrop-filter:blur(15px) saturate(140%) url("#glass-action")!important;
+ }
+ body > .limit-alert-portal.effects-on {--frost-alert:rgba(38,23,55,.62);--control-alert:#f8eeff16}
+ body > .limit-alert-portal.effects-on.theme-light {--frost-alert:rgba(251,247,255,.66);--control-alert:#fff6}
+ body > .limit-alert-portal.effects-on .limit-alert-backdrop {background:#200f392f!important;backdrop-filter:none!important}
+ body > .limit-alert-portal.effects-on .limit-alert-sheet {
+   background:linear-gradient(126deg,#fff2,transparent 51%,#b4eaff18),var(--frost-alert)!important;
+   border:1px solid #fff6!important;
+   backdrop-filter:blur(12px) saturate(140%) var(--optical-edge,blur(0px))!important;
+   box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 1px #a4efff58,0 16px 55px #12082850!important;
+ }
+ body > .limit-alert-portal.effects-on :is(.limit-candidate,.limit-alert-search,.limit-alert-reset) {
+   background:var(--control-alert)!important;box-shadow:inset 0 1px 1px #fff4!important;
+ }
+ body > .limit-alert-portal.effects-on button {box-shadow:inset 0 1px 1px #fffb,inset 0 -1px 1px #b8efff55,0 4px 11px #15082a1c!important}
+ body > .limit-alert-portal .limit-alert-candidates {scrollbar-width:thin;scrollbar-color:#ad86cf88 transparent;scroll-padding:8px}
+}
+#root .app-shell .modal-sheet .sheet-scroll .choice-picker-menu {
+  max-height:min(280px,var(--available-height,240px))!important;
+  scrollbar-gutter:stable;scroll-padding:7px;overscroll-behavior:contain;
+}
+#root .app-shell .modal-sheet .sheet-scroll .choice-picker-menu[data-upwards=true] {
+  top:auto!important;bottom:calc(100% + 6px)!important;transform-origin:center bottom!important
+}
+#root .app-shell .modal-sheet .sheet-scroll .choice-picker-menu::-webkit-scrollbar-track {margin-block:10px!important}
+#root .app-shell .modal-sheet .sheet-scroll .choice-picker-menu .choice-picker-option {
+  width:calc(100% - 8px)!important;max-width:calc(100% - 8px)!important;
+  margin:2px 4px!important;border-radius:12px!important;
+}
+#root .app-shell .modal-sheet .sheet-scroll .choice-picker-menu .choice-picker-option:not([aria-selected=true]):not(:hover):not(:focus-visible) {
+  box-shadow:none!important;background:transparent!important;backdrop-filter:none!important
+}
+#root .app-shell .modal-sheet .sheet-scroll .choice-picker-menu::-webkit-scrollbar-track:vertical {margin:9px 0!important}
+body > .limit-alert-portal.effects-on .limit-candidate-action,
+body > .limit-alert-portal.effects-on .limit-alert-search input {background:transparent!important;box-shadow:none!important;border:none!important}
+body > .limit-alert-portal .limit-alert-close {border-radius:50%!important}
+body > .limit-alert-portal .limit-alert-footer button,body > .limit-alert-portal .limit-candidate-action button {border-radius:15px!important}
+
+/* Search state and layouts follow the available width of each card. */
+#root .app-shell .accounts-section .section-title {
+  display:flex!important;align-items:center;gap:10px;flex-wrap:wrap
+}
+#root .app-shell .search-tally:empty {display:none}
+#root .app-shell .search-tally:not(:empty) {
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;
+  color:var(--text);border-radius:20px;background:#b680ec29;
+  border:1px solid #ac82dc55;font-size:11px;line-height:1.55;font-weight:600;
+  font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 1px #fff3
+}
+#root .app-shell .search-tally .tally-label {font-weight:500;opacity:.82}
+#root .app-shell .account-search-field:focus-within {
+  border-color:#c998ff!important;outline:2px solid #bb83ff85!important;outline-offset:1px;
+}
+#root .app-shell .account-search-field input::-webkit-search-cancel-button {display:none}
+#root .app-shell .account-search-field button {
+  flex:0 0 22px!important;height:22px!important;width:22px!important;padding:0!important;
+  border-radius:50%!important;display:grid;place-items:center
+}
+#root .app-shell .account-list .account-card {container:profile-card / inline-size}
+#root .app-shell .account-list .account-card :is(.account-identity,.account-name,.account-name > div,.account-name b) {
+  min-width:0!important; max-width:100%!important
+}
+#root .app-shell .account-card .account-name > div > b > span,
+#root .active-account-info h2 > span {
+  display:inline!important;overflow-wrap:anywhere!important;white-space:normal!important;
+  word-break:normal!important;text-overflow:clip!important
+}
+#root .account-card .account-meta span {overflow-wrap:anywhere!important}
+#root .app-shell .account-card .quota-line-label b,
+#root .app-shell .account-card .quota-line-reset b {font-variant-numeric:tabular-nums}
+#root .app-shell .account-card .account-actions button:focus-visible,
+#root .app-shell .account-sort-option:focus-visible {outline:2px solid #c494ff!important;outline-offset:1px}
+@container accounts (max-width:660px) {
+  #root .app-shell .accounts-section .section-title .tally-label {display:none}
+}
+@container profile-card (max-width:255px) {
+  #root .app-shell .account-list .account-card .account-card-top {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;min-height:0!important
+  }
+  #root .app-shell .account-list .account-card .account-card-top .quota-badge {
+    width:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;justify-content:space-between!important;
+    align-items:center!important;gap:4px;padding:5px 8px!important
+  }
+  #root .app-shell .account-list .account-card .quota-badge .quota-badge-label {
+    text-align:left!important;font-size:8.5px!important;line-height:1.16!important;white-space:normal!important;min-width:0!important;width:auto!important
+  }
+  #root .app-shell .account-list .account-card .account-card-bottom {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important
+  }
+  #root .app-shell .account-list .account-card .account-actions {
+    display:flex!important;width:100%!important;justify-content:flex-start!important;
+    flex-wrap:wrap;gap:6px!important;justify-self:start!important
+  }
+  #root .app-shell .account-list .account-card .account-actions .switch-button {
+    flex:1 1 auto!important;min-width:0!important;max-width:100%!important
+  }
+  #root .app-shell .account-list .account-card .account-name b {font-size:12px!important;line-height:1.3!important}
+  #root .app-shell .account-list .account-card .account-meta > span,
+  #root .app-shell .account-list .account-card .account-update {font-size:9.5px!important;line-height:1.4!important}
+  #root .app-shell .account-list .account-card .account-meta {height:auto!important;max-height:none!important;margin-top:3px!important}
+  #root .app-shell .account-list .account-card .quota-windows {grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #root .app-shell .account-list .account-card .quota-line-label {font-size:10px!important}
+  #root .app-shell .account-list .account-card .quota-line-reset {font-size:9px!important}
+}
+@container profile-card (max-width:170px) {
+  #root .app-shell .account-list .account-card .account-identity {gap:6px!important}
+  #root .app-shell .account-list .account-card .account-avatar {
+    width:25px!important;height:25px!important;min-width:25px!important;flex:0 0 25px!important;border-radius:9px!important
+  }
+  #root .app-shell .account-list .account-card .account-name b {font-size:11px!important}
+  #root .app-shell .account-list .account-card .account-card-top .quota-badge {padding:5px!important}
+  #root .app-shell .account-list .account-card .account-card-top .quota-badge .quota-badge-label {font-size:8px!important;letter-spacing:0!important}
+  #root .app-shell .account-list .account-card .account-actions {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important
+  }
+  #root .app-shell .account-list .account-card .account-actions button {width:100%!important;height:27px!important}
+  #root .app-shell .account-list .account-card .account-actions .switch-button {grid-column:1/-1}
+}
+#root .app-shell.window-resize-live :is(.account-card,.toolbar-button,.titlebar,button,.empty-accounts,.modal-sheet,.sheet-scroll *,input) {
+  backdrop-filter:none!important;transition:none!important
+}
+#root .app-shell.window-resize-live .studio10-lens > g {filter:none!important}
+@container profile-card (max-width:255px) {
+  #root .app-shell .account-list .account-card .account-card-top .quota-badge > b {
+    width:auto!important;min-width:0!important;font-size:15px!important;line-height:1.15!important;
+    text-align:right!important;white-space:nowrap!important
+  }
+  #root .app-shell .account-list .account-card .account-card-top .quota-badge > .quota-badge-label {
+    max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;width:auto!important
+  }
+}
+@media (min-width:820px) and (max-width:1050px) {
+  #root .app-shell .section-heading .account-auth-actions > .add-account {
+    min-width:134px!important;max-width:160px!important;flex:0 0 auto!important;
+    padding-inline:12px!important;font-size:10px!important;
+  }
+  #root .app-shell .section-heading .account-auth-actions {gap:6px!important}
+}
+@container profile-card (max-width:255px) {
+  #root .app-shell .account-list .account-card .account-identity {align-items:flex-start!important;min-height:60px!important}
+  #root .app-shell .account-list .account-card .account-name b {text-wrap:balance}
+  #root .app-shell .account-card .quota-line .quota-line-reset b {overflow-wrap:anywhere;white-space:normal!important;text-align:right}
+}
+@container profile-card (max-width:170px) {
+  #root .app-shell .account-list .account-card .account-card-top .quota-badge > .quota-badge-label {max-width:84px!important}
+  #root .app-shell .account-list .account-card .account-identity {min-height:73px!important}
+}
+#root .app-shell .active-account-info h2 {text-wrap:balance}
+#root .app-shell .account-list .account-card .quota-track {
+  overflow:hidden!important;border-radius:20px!important;
+  height:6px!important;border:none!important;
+  box-shadow:inset 0 1px 2px #170c3629,inset 0 -1px 0 #ffffff35!important
+}
+#root .app-shell .account-list .account-card .quota-track > span {
+  display:block!important;height:100%!important;border-radius:inherit!important;
+  min-width:0!important;box-shadow:inset 0 1px 1px #ffffff65!important
+}
+#root .app-shell.theme-dark .account-card .quota-track.tone-track-healthy > span {
+  background:linear-gradient(90deg,#9d64fa,#db9ffb 76%,#f0ceff)!important
+}
+#root .app-shell.theme-light .account-card .quota-track.tone-track-healthy > span {
+  background:linear-gradient(90deg,#6b3ddb,#a865ee)!important
+}
+#root .app-shell .account-card .quota-track.tone-track-low > span {background:linear-gradient(90deg,#b96e2f,#edb758)!important}
+#root .app-shell .account-card .quota-track.tone-track-critical > span {background:linear-gradient(90deg,#bd365b,#ff789e)!important}
+#root .app-shell .account-card .quota-track.tone-track-unknown {background:repeating-linear-gradient(115deg,#ab94be33 0 4px,#ab94be12 4px 8px)!important}
+#root .app-shell .account-card .quota-track.tone-track-critical {background-color:#f8759a28!important}
+#root .app-shell .account-card .quota-track[aria-valuenow="0"] > span {box-shadow:none!important}
+#root .app-shell .account-card .quota-line-label .tone-text-low {color:#ffd387!important}
+#root .app-shell.theme-light .account-card .quota-line-label .tone-text-low {color:#864808!important}
+#root .app-shell .account-card .quota-line-label .tone-text-critical {color:#ff97af!important}
+#root .app-shell.theme-light .account-card .quota-line-label .tone-text-critical {color:#ac2149!important}
+#root .app-shell .account-card .quota-line-reset {gap:4px!important}
+#root .app-shell .account-card .quota-line-label > span {text-wrap:balance}
+@media (prefers-reduced-motion:reduce) {
+  #root .app-shell .quota-track > span {transition:none!important}
+}
+/* Compact double cards keep both meters and actions reachable at 820 x 600. */
+@media(max-height:680px) {
+  @container profile-card (min-width:190px) and (max-width:290px) {
+    #root .app-shell .account-list.account-columns-2 .account-card .account-identity {min-height:44px!important}
+    #root .app-shell .account-list.account-columns-2 .account-card .account-card-top {gap:6px!important}
+    #root .app-shell .account-list.account-columns-2 .account-card .quota-windows {
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+      padding-block:9px!important
+    }
+    #root .app-shell .account-list.account-columns-2 .account-card .quota-line-label {
+      display:flex;align-items:center!important;gap:3px!important;min-height:24px;
+      line-height:1.18!important;margin-bottom:4px!important
+    }
+    #root .app-shell .account-list.account-columns-2 .account-card .quota-line-reset {
+      display:flex;flex-flow:row wrap;row-gap:1px!important;margin-top:5px!important;
+      line-height:1.22!important
+    }
+    #root .app-shell .account-list.account-columns-2 .account-card .account-card-bottom {
+      gap:6px!important;padding-top:7px!important
+    }
+  }
+}

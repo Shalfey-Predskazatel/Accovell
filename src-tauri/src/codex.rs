@@ -376,13 +376,67 @@ fn decode_jwt_payload(token: &str) -> Option<Value> {
         .and_then(|bytes| serde_json::from_slice(&bytes).ok())
 }
 
+// Resolve the registered Store package on every launch. The package root
+// contains the desktop UI, while app/resources contains the actual CLI.
+fn store_codex_cli() -> Option<PathBuf> {
+    use std::{ffi::OsString, os::windows::ffi::OsStringExt, ptr::null_mut};
+    use windows_sys::Win32::{
+        Foundation::{ERROR_INSUFFICIENT_BUFFER, ERROR_SUCCESS},
+        Storage::Packaging::Appx::{GetPackagePathByFullName, GetPackagesByPackageFamily},
+    };
+
+    let family: Vec<u16> = "OpenAI.Codex_2p2nqsd0c76g0\0".encode_utf16().collect();
+    let (mut count, mut size) = (0, 0);
+    // SAFETY: query sizes first. The names point into storage, which stays
+    // alive until the last path lookup. Discard results if a package changed.
+    unsafe {
+        if GetPackagesByPackageFamily(
+            family.as_ptr(), &mut count, null_mut(), &mut size, null_mut(),
+        ) != ERROR_INSUFFICIENT_BUFFER || count == 0 {
+            return None;
+        }
+        let mut names = vec![null_mut(); count as usize];
+        let mut storage = vec![0u16; size as usize];
+        if GetPackagesByPackageFamily(
+            family.as_ptr(), &mut count, names.as_mut_ptr(), &mut size, storage.as_mut_ptr(),
+        ) != ERROR_SUCCESS {
+            return None;
+        }
+        for name in names.into_iter().take(count as usize) {
+            let mut len = 0;
+            if GetPackagePathByFullName(name, &mut len, null_mut()) != ERROR_INSUFFICIENT_BUFFER {
+                continue;
+            }
+            let mut root = vec![0u16; len as usize];
+            if GetPackagePathByFullName(name, &mut len, root.as_mut_ptr()) == ERROR_SUCCESS && len > 1 {
+                let cli = PathBuf::from(OsString::from_wide(&root[..len as usize - 1]))
+                    .join(r"app\resources\codex.exe");
+                if cli.is_file() {
+                    return Some(cli);
+                }
+            }
+        }
+    }
+    None
+}
+
+#[test]
+#[ignore = "requires Codex Desktop from Microsoft Store"]
+fn store_cli_runs_without_override() {
+    let path = store_codex_cli().expect("installed Codex CLI");
+    assert_eq!(find_codex_cli().unwrap(), path);
+    let output = Command::new(path).arg("--version").output().unwrap();
+    assert!(output.status.success());
+    assert!(output.stdout.starts_with(b"codex-cli "));
+}
+
 pub fn find_codex_cli() -> Result<PathBuf, String> {
     if let Some(path) = std::env::var_os("CODEX_CLI_PATH").filter(|value| !value.is_empty()) {
         let path = PathBuf::from(path);
         if path.is_file() {
             return Ok(path);
         }
-        return Err("CODEX_CLI_PATH указывает на несуществующий файл. Исправьте настройку и перезапустите приложение.".to_string());
+        // A saved Store path can expire after an automatic update.
     }
 
     if let Some(local_app_data) = std::env::var_os("LOCALAPPDATA").map(PathBuf::from) {
@@ -403,6 +457,8 @@ pub fn find_codex_cli() -> Result<PathBuf, String> {
             }
         }
     }
+
+    if let Some(path) = store_codex_cli() { return Ok(path); }
 
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;

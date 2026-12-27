@@ -20,10 +20,19 @@ Accovell объединяет выбор профиля Codex, сведения 
 - Системный трей, интервал обновления, автозапуск, звуки и темы приложения.
 - Резервное копирование по выбору пользователя. Экспорт без пароля содержит OAuth-данные открытым текстом: защищайте его и не загружайте в этот репозиторий.
 
+### Что изменилось
+
+- Улучшен поиск Codex CLI из Microsoft Store.
+- Автоматический выбор учитывает исчерпание лимита, даже когда профиль остаётся авторизованным.
+- На панели видны профиль и время последнего запроса через локальный маршрут за текущий запуск.
+- **Glass** — отдельная экспериментальная версия со своим хранилищем профилей, портом и каталогом Codex. Распакуйте её в отдельную папку и войдите в аккаунт заново.
+
 ## Скачать
 
-- [Установщик Windows x64](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/Accovell-0.1.0-Setup-x64.exe)
-- [Portable-версия Windows x64](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/Accovell-0.1.0-Portable.zip)
+- [Установщик Windows x64](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-r85-Setup-x64.exe)
+- [Portable-версия Windows x64](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Portable-x64.zip)
+- [Glass · Windows x64 ZIP](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Glass-Portable-x64.zip)
+- [SHA-256](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/SHA256SUMS.txt)
 
 Если WebView2 Runtime отсутствует, установщик запускает установочный модуль Microsoft и для этого шага требуется интернет. Portable-папка содержит программу и загрузчик WebView2, но сам WebView2 Runtime должен быть уже установлен в Windows.
 
@@ -36,6 +45,8 @@ Accovell объединяет выбор профиля Codex, сведения 
 Профили хранятся на компьютере пользователя, а приложение защищает учётные данные средствами Windows DPAPI. Не публикуйте резервные копии профилей, данные приложения и личную конфигурацию Codex.
 
 ## Исходный код и сборка
+
+[Codex Accounts](src-tauri/) · [Glass](CodexAccountsGlass/) · [Windows x64](BUILDING.md)
 
 В репозитории есть исходный код приложения и установщика. См. [BUILDING.md](BUILDING.md). Кэши зависимостей из закрытого комплекта передачи не публикуются.
 
