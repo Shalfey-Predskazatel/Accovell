@@ -1,4 +1,4 @@
-# Accovell 0.1.1 · Codex Accounts + Glass
+# Codex Accounts 0.1.1
 
 ### What's new
 

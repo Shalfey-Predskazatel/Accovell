@@ -1,15 +1,15 @@
-![Accovell — local account manager](assets/social-preview.png)
+<img src="src-tauri/icons/128x128.png" width="76" alt="Codex Accounts">
 
-# Accovell
+# Codex Accounts
 
 **English** · [Русский](README.ru.md) · [Support on Boosty](https://boosty.to/shalfey_predskazatel)
 
 **A local Windows dashboard for Codex profiles.** Free to download.  
-Product identity: **Accovell** · by **Shalfey Predskazatel**
+By **Shalfey Predskazatel**
 
-[Download the latest release](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest) · [Source code](https://github.com/Shalfey-Predskazatel/Accovell) · [Release notes](RELEASE-NOTES.md) · [Report an issue](https://github.com/Shalfey-Predskazatel/Accovell/issues)
+[Download the latest release](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest) · [Source code](https://github.com/Shalfey-Predskazatel/Codex-Accounts) · [Release notes](RELEASE-NOTES.md) · [Report an issue](https://github.com/Shalfey-Predskazatel/Codex-Accounts/issues)
 
-Accovell brings Codex profile selection, usage information, shared settings, and a local request route together in one Windows app. Sign-in and quota information come from the official Codex CLI installed on your PC.
+Codex Accounts brings Codex profile selection, usage information, shared settings, and a local request route together in one Windows app. Sign-in and quota information come from the official Codex CLI installed on your PC.
 
 ## What it does
 
@@ -29,10 +29,10 @@ Accovell brings Codex profile selection, usage information, shared settings, and
 
 ## Downloads
 
-- [Windows x64 installer](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-r85-Setup-x64.exe)
-- [Windows x64 portable build](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Portable-x64.zip)
-- [Glass · Windows x64 ZIP](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Glass-Portable-x64.zip)
-- [SHA-256](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/SHA256SUMS.txt)
+- [Windows x64 installer](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/CodexAccounts-r85-Setup-x64.exe)
+- [Windows x64 portable build](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/CodexAccounts-Portable-x64.zip)
+- [Glass · Windows x64 ZIP](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/CodexAccounts-Glass-Portable-x64.zip)
+- [SHA-256](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/SHA256SUMS.txt)
 
 The installer uses Microsoft's WebView2 bootstrapper if the runtime is missing and needs an internet connection for that step. The portable folder contains the app and WebView2 loader; Windows WebView2 Runtime must already be installed. See the release notes for the exact build contents.
 
@@ -42,7 +42,7 @@ The installer uses Microsoft's WebView2 bootstrapper if the runtime is missing a
 - The official Codex CLI installed and signed in for profile and usage operations.
 - A compatible WebView2 Runtime.
 
-Accovell stores its profiles on the local PC and uses Windows DPAPI for credential protection. Do not publish profile exports, app data, or personal Codex configuration.
+Codex Accounts stores its profiles on the local PC and uses Windows DPAPI for credential protection. Do not publish profile exports, app data, or personal Codex configuration.
 
 ## Source and build
 
@@ -52,12 +52,8 @@ The repository includes the application source and installer source. See [BUILDI
 
 ## License
 
-Original Accovell source code is licensed under the [MIT License](LICENSE). The license does not cover the product name, logos, artwork, or third-party components. Dependencies, fonts, and bundled installer assets retain their own terms; see [third-party notices](NOTICE.md) and the notices under `installer/third_party/`.
-
-## Product name
-
-Accovell is the product brand. The supplied r85 executable and installer still show **Codex Accounts** in some Windows UI labels.
+Original Codex Accounts source code is licensed under the [MIT License](LICENSE). The license does not cover the product name, logos, artwork, or third-party components. Dependencies, fonts, and bundled installer assets retain their own terms; see [third-party notices](NOTICE.md) and the notices under `installer/third_party/`.
 
 ## Independent project
 
-Accovell is an independent community project and is not affiliated with or endorsed by OpenAI. Codex and OpenAI are referenced only to describe compatibility.
+Codex Accounts is an independent community project and is not affiliated with or endorsed by OpenAI. Codex and OpenAI are referenced only to describe compatibility.

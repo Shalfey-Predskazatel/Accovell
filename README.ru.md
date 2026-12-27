@@ -1,15 +1,15 @@
-![Accovell — локальная панель профилей](assets/social-preview.png)
+<img src="src-tauri/icons/128x128.png" width="76" alt="Codex Accounts">
 
-# Accovell
+# Codex Accounts
 
 [English](README.md) · **Русский** · [Поддержать на Boosty](https://boosty.to/shalfey_predskazatel)
 
 **Локальная панель управления профилями Codex для Windows.** Программа бесплатна для скачивания.  
-Бренд продукта: **Accovell** · автор **Shalfey Predskazatel**
+Автор — **Shalfey Predskazatel**
 
-[Скачать последнюю версию](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest) · [Исходный код](https://github.com/Shalfey-Predskazatel/Accovell) · [Примечания к выпуску](RELEASE-NOTES.md) · [Сообщить о проблеме](https://github.com/Shalfey-Predskazatel/Accovell/issues)
+[Скачать последнюю версию](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest) · [Исходный код](https://github.com/Shalfey-Predskazatel/Codex-Accounts) · [Примечания к выпуску](RELEASE-NOTES.md) · [Сообщить о проблеме](https://github.com/Shalfey-Predskazatel/Codex-Accounts/issues)
 
-Accovell объединяет выбор профиля Codex, сведения об использовании, общие настройки и локальный маршрут запросов. Вход и данные об использовании берутся из официального Codex CLI, установленного на компьютере.
+Codex Accounts объединяет выбор профиля Codex, сведения об использовании, общие настройки и локальный маршрут запросов. Вход и данные об использовании берутся из официального Codex CLI, установленного на компьютере.
 
 ## Возможности
 
@@ -29,10 +29,10 @@ Accovell объединяет выбор профиля Codex, сведения 
 
 ## Скачать
 
-- [Установщик Windows x64](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-r85-Setup-x64.exe)
-- [Portable-версия Windows x64](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Portable-x64.zip)
-- [Glass · Windows x64 ZIP](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/CodexAccounts-Glass-Portable-x64.zip)
-- [SHA-256](https://github.com/Shalfey-Predskazatel/Accovell/releases/latest/download/SHA256SUMS.txt)
+- [Установщик Windows x64](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/CodexAccounts-r85-Setup-x64.exe)
+- [Portable-версия Windows x64](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/CodexAccounts-Portable-x64.zip)
+- [Glass · Windows x64 ZIP](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/CodexAccounts-Glass-Portable-x64.zip)
+- [SHA-256](https://github.com/Shalfey-Predskazatel/Codex-Accounts/releases/latest/download/SHA256SUMS.txt)
 
 Если WebView2 Runtime отсутствует, установщик запускает установочный модуль Microsoft и для этого шага требуется интернет. Portable-папка содержит программу и загрузчик WebView2, но сам WebView2 Runtime должен быть уже установлен в Windows.
 
@@ -52,12 +52,8 @@ Accovell объединяет выбор профиля Codex, сведения 
 
 ## Лицензия
 
-Оригинальный исходный код Accovell распространяется по [лицензии MIT](LICENSE). Она не распространяется на название продукта, логотипы, иллюстрации и сторонние компоненты. Для зависимостей, шрифтов и ресурсов установщика действуют их собственные условия; см. [уведомление](NOTICE.md) и файлы в `installer/third_party/`.
-
-## Название продукта
-
-Accovell — название продукта. В некоторых элементах интерфейса Windows программы и установщика из сборки r85 пока отображается **Codex Accounts**.
+Оригинальный исходный код Codex Accounts распространяется по [лицензии MIT](LICENSE). Она не распространяется на название продукта, логотипы, иллюстрации и сторонние компоненты. Для зависимостей, шрифтов и ресурсов установщика действуют их собственные условия; см. [уведомление](NOTICE.md) и файлы в `installer/third_party/`.
 
 ## Независимый проект
 
-Accovell — независимый проект сообщества, не связанный с OpenAI и не одобренный OpenAI. Названия Codex и OpenAI используются только для обозначения совместимости.
+Codex Accounts — независимый проект сообщества, не связанный с OpenAI и не одобренный OpenAI. Названия Codex и OpenAI используются только для обозначения совместимости.

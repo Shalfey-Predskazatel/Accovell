@@ -1,10 +1,10 @@
 # Notices and license
 
-Accovell is an independent project by Shalfey Predskazatel. It is not affiliated with, endorsed by, or an official product of OpenAI. Codex and OpenAI names are used only to describe compatibility.
+Codex Accounts is an independent project by Shalfey Predskazatel. It is not affiliated with, endorsed by, or an official product of OpenAI. Codex and OpenAI names are used only to describe compatibility.
 
 ## Project license
 
-Original Accovell source code is licensed under the MIT License in [`LICENSE`](LICENSE). This grant does not cover the Accovell name, logos, artwork, or third-party components.
+Original Codex Accounts source code is licensed under the MIT License in [`LICENSE`](LICENSE). This grant does not cover the Codex Accounts name, logos, artwork, or third-party components.
 
 ## Third-party components
 

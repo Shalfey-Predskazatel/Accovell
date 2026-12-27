@@ -1,6 +1,6 @@
-# Building Accovell
+# Building Codex Accounts
 
-Accovell is a Windows x64 desktop application built with Tauri 2, React, TypeScript, and Rust.
+Codex Accounts is a Windows x64 desktop application built with Tauri 2, React, TypeScript, and Rust.
 
 ## Prerequisites
 
